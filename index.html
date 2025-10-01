@@ -1,0 +1,2053 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmileLine - عيادة الأسنان المتطورة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #2A7FFF;
+            --primary-dark: #1A5FD8;
+            --secondary: #00D4AA;
+            --secondary-dark: #00B894;
+            --accent: #FF6B8B;
+            --accent-dark: #E84363;
+            --dark: #1A2B4A;
+            --dark-light: #2D3A5A;
+            --light: #F8FBFF;
+            --light-dark: #E8F2FF;
+            --gray: #6B7A90;
+            --gray-light: #8F9BB3;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.15);
+            --shadow-hover: 0 15px 35px rgba(42, 127, 255, 0.2);
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-dark: rgba(255, 255, 255, 0.1);
+            --bg-color: #F8FBFF;
+            --text-color: #1A2B4A;
+            --card-bg: #FFFFFF;
+            --border-radius: 20px;
+            --border-radius-lg: 30px;
+        }
+
+        /* Dark Mode Variables */
+        .dark-mode {
+            --primary: #4A90E2;
+            --primary-dark: #3A7BC8;
+            --secondary: #00C9A7;
+            --secondary-dark: #00A885;
+            --accent: #FF7B9C;
+            --accent-dark: #E85A7B;
+            --dark: #E2E8F0;
+            --dark-light: #CBD5E0;
+            --light: #1A202C;
+            --light-dark: #2D3748;
+            --gray: #A0AEC0;
+            --gray-light: #718096;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.4);
+            --shadow-hover: 0 15px 35px rgba(74, 144, 226, 0.3);
+            --glass: rgba(26, 32, 44, 0.85);
+            --glass-dark: rgba(255, 255, 255, 0.05);
+            --bg-color: #1A202C;
+            --text-color: #E2E8F0;
+            --card-bg: #2D3748;
+        }
+
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            overflow-x: hidden;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        h1, h2, h3, h4, h5 {
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        h1 {
+            font-size: 4rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 3px;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+        }
+
+        h4 {
+            font-size: 1.4rem;
+        }
+
+        p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+            font-size: 1.15rem;
+            font-weight: 400;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 36px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .btn:hover:before {
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn i {
+            font-size: 1.2rem;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+        }
+
+        .btn-accent:before {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+        }
+
+        /* Header Styles */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 5px 0;
+            background: var(--glass);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .logo i {
+            margin-left: 12px;
+            font-size: 2.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin: 0 12px;
+            position: relative;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle {
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg);
+            color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .lang-toggle {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: var(--shadow);
+        }
+
+        .lang-toggle:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: var(--card-bg);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: var(--text-color);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .mobile-menu:hover {
+            color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 200px 0 120px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            position: relative;
+            overflow: hidden;
+            color: white;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .hero:after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: pulse 6s ease-in-out infinite reverse;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            flex: 1;
+            max-width: 650px;
+        }
+
+        .hero-text h1 {
+            margin-bottom: 1.5rem;
+            color: white;
+            -webkit-text-fill-color: white;
+            background: none;
+            font-size: 4.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 400;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            animation: float 8s ease-in-out infinite;
+            border: 10px solid rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float-element 15s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 30px;
+            height: 30px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 50px;
+            height: 50px;
+            top: 60%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 40px;
+            height: 40px;
+            top: 80%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float-element {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+            100% { transform: translateY(0) rotate(360deg); }
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--bg-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 20%, rgba(42, 127, 255, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feature-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            transition: var(--transition);
+        }
+
+        .feature-card:hover:before {
+            width: 100%;
+            opacity: 0.03;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            color: white;
+            font-size: 2.2rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="white" points="0,1000 1000,1000 1000,0"></polygon></svg>');
+            pointer-events: none;
+        }
+
+        .services h2 {
+            color: white;
+        }
+
+        .services h2:after {
+            background: white;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            position: relative;
+            z-index: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-15px);
+        }
+
+        .service-img {
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-img:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-features {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .service-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gray);
+        }
+
+        .service-features li i {
+            color: var(--secondary);
+        }
+
+        /* Technology Section */
+        .technology {
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .tech-container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .tech-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .tech-image img {
+            max-width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            border: 10px solid var(--card-bg);
+        }
+
+        .tech-content {
+            flex: 1;
+        }
+
+        .tech-features {
+            margin-top: 40px;
+        }
+
+        .tech-feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .tech-feature:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .tech-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            margin-left: 20px;
+            flex-shrink: 0;
+        }
+
+        .tech-feature-content {
+            flex: 1;
+        }
+
+        .tech-feature h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        /* Team Section */
+        .team {
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(42, 127, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .team-card {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+        }
+
+        .team-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .team-img {
+            height: 280px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .team-img:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 50%);
+        }
+
+        .team-content {
+            padding: 25px;
+        }
+
+        .team-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .team-content .position {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .team-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--card-bg);
+            border-radius: 50%;
+            color: var(--text-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .team-social a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="white" points="0,0 1000,0 0,1000"></polygon></svg>');
+            pointer-events: none;
+        }
+
+        .testimonials h2 {
+            color: white;
+        }
+
+        .testimonials h2:after {
+            background: white;
+        }
+
+        .testimonials-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin: 0 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .testimonial-text:before, .testimonial-text:after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--primary);
+            position: absolute;
+            opacity: 0.3;
+        }
+
+        .testimonial-text:before {
+            top: -20px;
+            left: 10px;
+        }
+
+        .testimonial-text:after {
+            bottom: -40px;
+            right: 10px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .author-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: var(--text-color);
+            font-size: 1.3rem;
+        }
+
+        .author-info p {
+            margin-bottom: 0;
+            color: var(--gray);
+        }
+
+        /* FAQ Section */
+        .faq {
+            background-color: var(--bg-color);
+            position: relative;
+        }
+
+        .faq:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 170, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .faq-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .faq-question {
+            padding: 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .faq-question:hover {
+            background: rgba(42, 127, 255, 0.05);
+        }
+
+        .faq-answer {
+            padding: 0 25px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 25px 25px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--primary);
+        }
+
+        .faq-toggle {
+            transition: var(--transition);
+            color: var(--primary);
+        }
+
+        .faq-item.active .faq-toggle {
+            transform: rotate(180deg);
+        }
+
+        /* Appointment Section */
+        .appointment {
+            background: var(--card-bg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .appointment:before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(42, 127, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .appointment-form {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--bg-color);
+            padding: 50px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: right;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-color);
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid var(--light-dark);
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text-color);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(42, 127, 255, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.03"><polygon fill="white" points="0,0 1000,1000 0,1000"></polygon></svg>');
+            pointer-events: none;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 50px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            padding-right: 5px;
+        }
+
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Language-specific styles */
+        .lang-ar {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .lang-en {
+            direction: ltr;
+            text-align: left;
+        }
+
+        .lang-en h2:after {
+            left: 0;
+            transform: none;
+        }
+
+        .lang-en .tech-feature {
+            flex-direction: row-reverse;
+        }
+
+        .lang-en .tech-icon {
+            margin-left: 0;
+            margin-right: 20px;
+        }
+
+        .lang-en .form-group {
+            text-align: left;
+        }
+
+        .lang-en .footer-column h3:after {
+            right: auto;
+            left: 0;
+        }
+
+        .lang-en .footer-links a:hover {
+            padding-right: 0;
+            padding-left: 5px;
+        }
+
+        .lang-en .nav-links a:after {
+            right: auto;
+            left: 0;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            h1 {
+                font-size: 3.5rem;
+            }
+            
+            h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                margin-bottom: 60px;
+            }
+            
+            .tech-container {
+                flex-direction: column;
+            }
+            
+            .hero-text h1 {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: var(--card-bg);
+                flex-direction: column;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                text-align: center;
+                border-radius: 0 0 20px 20px;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: flex;
+            }
+            
+            .hero-btns {
+                justify-content: center;
+            }
+            
+            section {
+                padding: 80px 0;
+            }
+            
+            .appointment-form {
+                padding: 30px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 14px 28px;
+                font-size: 1rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+            
+            .features-grid,
+            .services-grid,
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="lang-ar">
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-tooth"></i>
+                    SmileLine
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#features">المميزات</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#technology">التقنيات</a></li>
+                    <li><a href="#team">فريقنا</a></li>
+                    <li><a href="#testimonials">آراء العملاء</a></li>
+                    <li><a href="#faq">الأسئلة الشائعة</a></li>
+                    <li><a href="#appointment">الحجز</a></li>
+                </ul>
+                
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="lang-toggle" id="langToggle">
+                        <i class="fas fa-globe"></i> EN
+                    </button>
+                    <button class="mobile-menu">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>ابتسامة المستقبل تبدأ هنا</h1>
+                    <p>في سميلاين، ندمج بين أحدث التقنيات الطبية والرعاية الشخصية لتقديم أفضل علاجات الأسنان في بيئة مريحة وآمنة.</p>
+                    <div class="hero-btns">
+                        <a href="#appointment" class="btn">
+                            <i class="fas fa-calendar-check"></i>
+                            احجز موعدك الآن
+                        </a>
+                        <a href="#services" class="btn btn-outline">
+                            <i class="fas fa-search"></i>
+                            استكشف خدماتنا
+                        </a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="عيادة أسنان حديثة">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>لماذا تختار سميلاين؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>تقنيات ذكية</h3>
+                    <p>نستخدم أحدث التقنيات الذكية في التشخيص والعلاج لضمان أفضل النتائج.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h3>أطباء متخصصون</h3>
+                    <p>فريقنا من أفضل أطباء الأسنان المتخصصين في مختلف المجالات.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>بيئة آمنة</h3>
+                    <p>نلتزم بأعلى معايير السلامة والنظافة لضمان راحة وأمان مرضانا.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2>خدماتنا المتكاملة</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>زراعة الأسنان</h3>
+                        <p>أحدث تقنيات زراعة الأسنان بدقة عالية ونتائج مضمونة.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> زراعة فورية في جلسة واحدة</li>
+                            <li><i class="fas fa-check"></i> ضمان لمدة 10 سنوات</li>
+                            <li><i class="fas fa-check"></i> استخدام أحدث المواد</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-teeth"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>تقويم الأسنان</h3>
+                        <p>تقويم الأسنان الشفاف والتقليدي بأحدث الأساليب.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> تقويم شفاف غير مرئي</li>
+                            <li><i class="fas fa-check"></i> تقويم داخلي خلف الأسنان</li>
+                            <li><i class="fas fa-check"></i> متابعة دورية مستمرة</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-img">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="service-content">
+                        <h3>تبييض الأسنان</h3>
+                        <p>جلسات تبييض متقدمة لاستعادة بياض أسنانك الطبيعي.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> تبييض بالليزر</li>
+                            <li><i class="fas fa-check"></i> نتائج فورية</li>
+                            <li><i class="fas fa-check"></i> بدون حساسية</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">تعرف أكثر</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="technology" id="technology">
+        <div class="container">
+            <h2>تقنياتنا المتطورة</h2>
+            <div class="tech-container">
+                <div class="tech-image">
+                    <img src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="تقنيات طب الأسنان">
+                </div>
+                <div class="tech-content">
+                    <h3>أحدث ما توصلت إليه تكنولوجيا طب الأسنان</h3>
+                    <p>في سميلاين، نستخدم أحدث التقنيات العالمية في تشخيص وعلاج الأسنان لضمان أفضل النتائج وأعلى مستويات الراحة للمرضى.</p>
+                    
+                    <div class="tech-features">
+                        <div class="tech-feature">
+                            <div class="tech-icon">
+                                <i class="fas fa-teeth-open"></i>
+                            </div>
+                            <div class="tech-feature-content">
+                                <h4>الماسح الضوئي الرقمي 3D</h4>
+                                <p>تصوير دقيق ثلاثي الأبعاد للأسنان والفكين</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tech-feature">
+                            <div class="tech-icon">
+                                <i class="fas fa-laser"></i>
+                            </div>
+                            <div class="tech-feature-content">
+                                <h4>علاج الليزر المتقدم</h4>
+                                <p>علاج غير جراحي وآمن لمشاكل الأسنان المختلفة</p>
+                            </div>
+                        </div>
+                        
+                        <div class="tech-feature">
+                            <div class="tech-icon">
+                                <i class="fas fa-microchip"></i>
+                            </div>
+                            <div class="tech-feature-content">
+                                <h4>الذكاء الاصطناعي</h4>
+                                <p>تشخيص دقيق باستخدام تقنيات الذكاء الاصطناعي</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team" id="team">
+        <div class="container">
+            <h2>فريق الأطباء المتخصصين</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>د. أحمد محمد</h3>
+                        <p class="position">استشاري زراعة الأسنان</p>
+                        <p>خبرة أكثر من 15 عاماً في مجال زراعة الأسنان المتقدمة.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>د. سارة الخالد</h3>
+                        <p class="position">أخصائية تقويم الأسنان</p>
+                        <p>متخصصة في تقويم الأسنان الشفاف والتقليدي للأطفال والكبار.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-img">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <div class="team-content">
+                        <h3>د. يوسف عبدالله</h3>
+                        <p class="position">استشاري جراحة الفم</p>
+                        <p>خبير في جراحات الفم والفكين المعقدة باستخدام الليزر.</p>
+                        <div class="team-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <h2>آراء عملائنا</h2>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "تجربة رائعة في عيادة سميلاين، فريق متكامل وخدمة متميزة. زراعة الأسنان كانت ناجحة تماماً بفضل الدقة والتقنيات الحديثة."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4>محمد العلي</h4>
+                            <p>مريض زراعة أسنان</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <h2>الأسئلة الشائعة</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كم تستغرق جلسة زراعة الأسنان؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>تستغرق جلسة زراعة الأسنان الواحدة من 30 إلى 90 دقيقة حسب حالة المريض وتعقيد الإجراء. نستخدم أحدث التقنيات لتقليل وقت الجلسة وزيادة الراحة.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>هل تقويم الأسنان مؤلم؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>قد يشعر المريض ببعض الضغط أو الانزعاج الخفيف في الأيام الأولى بعد تركيب التقويم أو تعديله، لكن هذا الشعور مؤقت ويتلاشى سريعاً. نقدم نصائح ومسكنات إذا لزم الأمر.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>كم تدوم نتائج تبييض الأسنان؟</span>
+                        <i class="fas fa-chevron-down faq-toggle"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>تدوم نتائج تبييض الأسنان من 6 أشهر إلى 3 سنوات حسب عادات المريض مثل تناول المشروبات الملونة والتدخين والعناية اليومية بالأسنان. ننصح بجلسات متابعة دورية.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Appointment Section -->
+    <section class="appointment" id="appointment">
+        <div class="container">
+            <h2>احجز موعدك الآن</h2>
+            <div class="appointment-form">
+                <form id="booking-form">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">البريد الإلكتروني</label>
+                        <input type="email" id="email" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="service">نوع الخدمة</label>
+                        <select id="service" class="form-control" required>
+                            <option value="">اختر الخدمة</option>
+                            <option value="زراعة الأسنان">زراعة الأسنان</option>
+                            <option value="تقويم الأسنان">تقويم الأسنان</option>
+                            <option value="تبييض الأسنان">تبييض الأسنان</option>
+                            <option value="علاج اللثة">علاج اللثة</option>
+                            <option value="فحص دوري">فحص دوري</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">التاريخ المفضل</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    
+                    <button type="submit" class="btn">
+                        <i class="fas fa-paper-plane"></i>
+                        احجز الموعد
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>عن سميلاين</h3>
+                    <p>عيادة سميلاين تقدم أحدث خدمات طب الأسنان باستخدام التقنيات المتطورة وبتجربة مريحة وآمنة.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>روابط سريعة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home"><i class="fas fa-chevron-left"></i> الرئيسية</a></li>
+                        <li><a href="#features"><i class="fas fa-chevron-left"></i> المميزات</a></li>
+                        <li><a href="#services"><i class="fas fa-chevron-left"></i> الخدمات</a></li>
+                        <li><a href="#technology"><i class="fas fa-chevron-left"></i> التقنيات</a></li>
+                        <li><a href="#appointment"><i class="fas fa-chevron-left"></i> الحجز</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>خدماتنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> زراعة الأسنان</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> تقويم الأسنان</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> تبييض الأسنان</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> علاج اللثة</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-left"></i> جراحة الفم</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>اتصل بنا</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> 123 شارع العلاج، المدينة الطبية</a></li>
+                        <li><a href="#"><i class="fas fa-phone"></i> +966 12 345 6789</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i> info@smileline.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> الأحد - الخميس: 9 ص - 9 م</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>جميع الحقوق محفوظة &copy; 2023 سميلاين - عيادة الأسنان المتطورة</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenu.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+
+        // Form submission
+        const bookingForm = document.getElementById('booking-form');
+        
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('شكراً لك! تم استلام طلب حجز الموعد بنجاح، وسنتصل بك قريباً لتأكيد التفاصيل.');
+            bookingForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.feature-card, .service-card, .tech-feature, .team-card');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Set initial state for animation
+        document.querySelectorAll('.feature-card, .service-card, .tech-feature, .team-card').forEach(element => {
+            element.style.opacity = '0';
+            element.style.transform = 'translateY(30px)';
+            element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        });
+
+        // Run animation on load and scroll
+        window.addEventListener('load', animateOnScroll);
+        window.addEventListener('scroll', animateOnScroll);
+
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        
+        langToggle.addEventListener('click', () => {
+            document.body.classList.toggle('lang-en');
+            document.body.classList.toggle('lang-ar');
+            
+            if (document.body.classList.contains('lang-en')) {
+                langToggle.innerHTML = '<i class="fas fa-globe"></i> AR';
+                // Update content to English
+                updateContentToEnglish();
+                localStorage.setItem('language', 'en');
+            } else {
+                langToggle.innerHTML = '<i class="fas fa-globe"></i> EN';
+                // Update content to Arabic
+                updateContentToArabic();
+                localStorage.setItem('language', 'ar');
+            }
+        });
+
+        // Check for saved language preference
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage === 'en') {
+            document.body.classList.add('lang-en');
+            document.body.classList.remove('lang-ar');
+            langToggle.innerHTML = '<i class="fas fa-globe"></i> AR';
+            updateContentToEnglish();
+        }
+
+        // Content translation functions
+        function updateContentToEnglish() {
+            // Update navigation
+            document.querySelectorAll('.nav-links a')[0].textContent = 'Home';
+            document.querySelectorAll('.nav-links a')[1].textContent = 'Features';
+            document.querySelectorAll('.nav-links a')[2].textContent = 'Services';
+            document.querySelectorAll('.nav-links a')[3].textContent = 'Technology';
+            document.querySelectorAll('.nav-links a')[4].textContent = 'Our Team';
+            document.querySelectorAll('.nav-links a')[5].textContent = 'Testimonials';
+            document.querySelectorAll('.nav-links a')[6].textContent = 'FAQ';
+            document.querySelectorAll('.nav-links a')[7].textContent = 'Appointment';
+            
+            // Update hero section
+            document.querySelector('.hero-text h1').textContent = 'The Future of Smiles Starts Here';
+            document.querySelector('.hero-text p').textContent = 'At SmileLine, we combine the latest medical technologies with personalized care to provide the best dental treatments in a comfortable and safe environment.';
+            document.querySelectorAll('.hero-btns a')[0].innerHTML = '<i class="fas fa-calendar-check"></i> Book Your Appointment Now';
+            document.querySelectorAll('.hero-btns a')[1].innerHTML = '<i class="fas fa-search"></i> Explore Our Services';
+            
+            // Update features section
+            document.querySelector('#features h2').textContent = 'Why Choose SmileLine?';
+            document.querySelectorAll('.feature-card h3')[0].textContent = 'Smart Technologies';
+            document.querySelectorAll('.feature-card p')[0].textContent = 'We use the latest smart technologies in diagnosis and treatment to ensure the best results.';
+            document.querySelectorAll('.feature-card h3')[1].textContent = 'Specialized Doctors';
+            document.querySelectorAll('.feature-card p')[1].textContent = 'Our team consists of the best dental specialists in various fields.';
+            document.querySelectorAll('.feature-card h3')[2].textContent = 'Safe Environment';
+            document.querySelectorAll('.feature-card p')[2].textContent = 'We adhere to the highest standards of safety and hygiene to ensure the comfort and safety of our patients.';
+            
+            // Update services section
+            document.querySelector('#services h2').textContent = 'Our Integrated Services';
+            document.querySelectorAll('.service-card h3')[0].textContent = 'Dental Implants';
+            document.querySelectorAll('.service-card p')[0].textContent = 'Latest dental implant techniques with high precision and guaranteed results.';
+            document.querySelectorAll('.service-features li')[0].innerHTML = '<i class="fas fa-check"></i> Immediate implantation in one session';
+            document.querySelectorAll('.service-features li')[1].innerHTML = '<i class="fas fa-check"></i> 10-year warranty';
+            document.querySelectorAll('.service-features li')[2].innerHTML = '<i class="fas fa-check"></i> Use of latest materials';
+            
+            document.querySelectorAll('.service-card h3')[1].textContent = 'Teeth Alignment';
+            document.querySelectorAll('.service-card p')[1].textContent = 'Clear and traditional braces using the latest methods.';
+            document.querySelectorAll('.service-features li')[3].innerHTML = '<i class="fas fa-check"></i> Clear invisible braces';
+            document.querySelectorAll('.service-features li')[4].innerHTML = '<i class="fas fa-check"></i> Internal braces behind teeth';
+            document.querySelectorAll('.service-features li')[5].innerHTML = '<i class="fas fa-check"></i> Continuous periodic follow-up';
+            
+            document.querySelectorAll('.service-card h3')[2].textContent = 'Teeth Whitening';
+            document.querySelectorAll('.service-card p')[2].textContent = 'Advanced whitening sessions to restore your natural tooth whiteness.';
+            document.querySelectorAll('.service-features li')[6].innerHTML = '<i class="fas fa-check"></i> Laser whitening';
+            document.querySelectorAll('.service-features li')[7].innerHTML = '<i class="fas fa-check"></i> Immediate results';
+            document.querySelectorAll('.service-features li')[8].innerHTML = '<i class="fas fa-check"></i> No sensitivity';
+            
+            document.querySelectorAll('.btn-outline').forEach(btn => {
+                btn.innerHTML = '<i class="fas fa-arrow-left"></i> Learn More';
+            });
+            
+            // Update technology section
+            document.querySelector('#technology h2').textContent = 'Our Advanced Technologies';
+            document.querySelector('.tech-content h3').textContent = 'The Latest in Dental Technology';
+            document.querySelector('.tech-content p').textContent = 'At SmileLine, we use the latest global technologies in dental diagnosis and treatment to ensure the best results and the highest levels of patient comfort.';
+            document.querySelectorAll('.tech-feature h4')[0].textContent = '3D Digital Scanner';
+            document.querySelectorAll('.tech-feature p')[0].textContent = 'Accurate three-dimensional imaging of teeth and jaws';
+            document.querySelectorAll('.tech-feature h4')[1].textContent = 'Advanced Laser Treatment';
+            document.querySelectorAll('.tech-feature p')[1].textContent = 'Non-surgical and safe treatment for various dental problems';
+            document.querySelectorAll('.tech-feature h4')[2].textContent = 'Artificial Intelligence';
+            document.querySelectorAll('.tech-feature p')[2].textContent = 'Accurate diagnosis using artificial intelligence techniques';
+            
+            // Update team section
+            document.querySelector('#team h2').textContent = 'Our Specialist Doctors';
+            document.querySelectorAll('.team-content h3')[0].textContent = 'Dr. Ahmed Mohamed';
+            document.querySelectorAll('.team-content .position')[0].textContent = 'Dental Implant Consultant';
+            document.querySelectorAll('.team-content p')[1].textContent = 'Over 15 years of experience in advanced dental implants.';
+            document.querySelectorAll('.team-content h3')[1].textContent = 'Dr. Sara Al-Khaled';
+            document.querySelectorAll('.team-content .position')[1].textContent = 'Orthodontics Specialist';
+            document.querySelectorAll('.team-content p')[3].textContent = 'Specialized in clear and traditional braces for children and adults.';
+            document.querySelectorAll('.team-content h3')[2].textContent = 'Dr. Youssef Abdullah';
+            document.querySelectorAll('.team-content .position')[2].textContent = 'Oral Surgery Consultant';
+            document.querySelectorAll('.team-content p')[5].textContent = 'Expert in complex oral and maxillofacial surgeries using laser.';
+            
+            // Update testimonials section
+            document.querySelector('#testimonials h2').textContent = 'Our Clients Reviews';
+            document.querySelector('.testimonial-text').textContent = '"An amazing experience at SmileLine clinic, a complete team and excellent service. The dental implant was completely successful thanks to the precision and modern technologies."';
+            document.querySelector('.author-info h4').textContent = 'Mohamed Al-Ali';
+            document.querySelector('.author-info p').textContent = 'Dental Implant Patient';
+            
+            // Update FAQ section
+            document.querySelector('#faq h2').textContent = 'Frequently Asked Questions';
+            document.querySelectorAll('.faq-question span')[0].textContent = 'How long does a dental implant session take?';
+            document.querySelectorAll('.faq-answer p')[0].textContent = 'A single dental implant session takes from 30 to 90 minutes depending on the patient\'s condition and the complexity of the procedure. We use the latest technologies to reduce session time and increase comfort.';
+            document.querySelectorAll('.faq-question span')[1].textContent = 'Is teeth alignment painful?';
+            document.querySelectorAll('.faq-answer p')[1].textContent = 'The patient may feel some pressure or mild discomfort in the first days after installing or adjusting the braces, but this feeling is temporary and fades quickly. We provide advice and pain relievers if necessary.';
+            document.querySelectorAll('.faq-question span')[2].textContent = 'How long do teeth whitening results last?';
+            document.querySelectorAll('.faq-answer p')[2].textContent = 'Teeth whitening results last from 6 months to 3 years depending on patient habits such as consuming colored drinks, smoking, and daily dental care. We recommend regular follow-up sessions.';
+            
+            // Update appointment section
+            document.querySelector('#appointment h2').textContent = 'Book Your Appointment Now';
+            document.querySelectorAll('.form-group label')[0].textContent = 'Full Name';
+            document.querySelectorAll('.form-group label')[1].textContent = 'Phone Number';
+            document.querySelectorAll('.form-group label')[2].textContent = 'Email Address';
+            document.querySelectorAll('.form-group label')[3].textContent = 'Service Type';
+            document.querySelector('#service option[value=""]').textContent = 'Choose Service';
+            document.querySelectorAll('.form-group label')[4].textContent = 'Preferred Date';
+            document.querySelector('button[type="submit"]').innerHTML = '<i class="fas fa-paper-plane"></i> Book Appointment';
+            
+            // Update footer
+            document.querySelectorAll('.footer-column h3')[0].textContent = 'About SmileLine';
+            document.querySelectorAll('.footer-column p')[0].textContent = 'SmileLine clinic offers the latest dental services using advanced technologies and a comfortable, safe experience.';
+            document.querySelectorAll('.footer-column h3')[1].textContent = 'Quick Links';
+            document.querySelectorAll('.footer-links a')[0].innerHTML = '<i class="fas fa-chevron-right"></i> Home';
+            document.querySelectorAll('.footer-links a')[1].innerHTML = '<i class="fas fa-chevron-right"></i> Features';
+            document.querySelectorAll('.footer-links a')[2].innerHTML = '<i class="fas fa-chevron-right"></i> Services';
+            document.querySelectorAll('.footer-links a')[3].innerHTML = '<i class="fas fa-chevron-right"></i> Technology';
+            document.querySelectorAll('.footer-links a')[4].innerHTML = '<i class="fas fa-chevron-right"></i> Appointment';
+            document.querySelectorAll('.footer-column h3')[2].textContent = 'Our Services';
+            document.querySelectorAll('.footer-links a')[5].innerHTML = '<i class="fas fa-chevron-right"></i> Dental Implants';
+            document.querySelectorAll('.footer-links a')[6].innerHTML = '<i class="fas fa-chevron-right"></i> Teeth Alignment';
+            document.querySelectorAll('.footer-links a')[7].innerHTML = '<i class="fas fa-chevron-right"></i> Teeth Whitening';
+            document.querySelectorAll('.footer-links a')[8].innerHTML = '<i class="fas fa-chevron-right"></i> Gum Treatment';
+            document.querySelectorAll('.footer-links a')[9].innerHTML = '<i class="fas fa-chevron-right"></i> Oral Surgery';
+            document.querySelectorAll('.footer-column h3')[3].textContent = 'Contact Us';
+            document.querySelectorAll('.footer-links a')[10].innerHTML = '<i class="fas fa-map-marker-alt"></i> 123 Treatment Street, Medical City';
+            document.querySelectorAll('.footer-links a')[11].innerHTML = '<i class="fas fa-phone"></i> +966 12 345 6789';
+            document.querySelectorAll('.footer-links a')[12].innerHTML = '<i class="fas fa-envelope"></i> info@smileline.com';
+            document.querySelectorAll('.footer-links a')[13].innerHTML = '<i class="fas fa-clock"></i> Sunday - Thursday: 9 AM - 9 PM';
+            document.querySelector('.footer-bottom p').textContent = 'All rights reserved © 2023 SmileLine - Advanced Dental Clinic';
+        }
+
+        function updateContentToArabic() {
+            // Reset content to Arabic (default)
+            location.reload();
+        }
+    </script>
+</body>
+</html>
